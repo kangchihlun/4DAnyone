@@ -63,4 +63,3 @@ that is 40,000 to 67,000 of 514,636 per frame.
 - No ground grid.
 - View-dependent colour needs a 46 MB texture for the example model. It is off
   by default on phones; turn it on from the menu.
-- The page is not tested on a phone yet.
