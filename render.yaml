@@ -1,0 +1,23 @@
+# Render Blueprint: the browser 4DGS player (WASM/) as a static site.
+# Nothing here runs the Python pipeline; the site is plain files on a CDN.
+services:
+  - type: web
+    name: 4danyone-player
+    runtime: static
+    branch: deploy/render
+    rootDir: WASM
+    buildCommand: bash render-build.sh
+    staticPublishPath: ./dist
+    autoDeployTrigger: commit
+    envVars:
+      # The repo root holds the Python requirements; the player needs none of them.
+      - key: SKIP_INSTALL_DEPS
+        value: "true"
+    headers:
+      # The example model never changes; let browsers keep it.
+      - path: /models/*
+        name: Cache-Control
+        value: public, max-age=604800
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
