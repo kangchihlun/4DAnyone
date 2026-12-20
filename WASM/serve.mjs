@@ -24,13 +24,11 @@ const types = {
 
 createServer((request, response) => {
   let path = decodeURIComponent(new URL(request.url, "http://localhost").pathname);
-  if (path === "/") {
-    response.writeHead(302, { Location: "/web/" }).end();
-    return;
-  }
   if (path.endsWith("/")) path += "index.html";
-  const file = normalize(join(root, path));
-  const allowed = [join(root, "web") + sep, join(root, "models") + sep].some((prefix) => file.startsWith(prefix));
+  // Same layout as the deployed site: the page at the root, models beside it.
+  const base = join(root, path.startsWith("/models/") ? "models" : "web") + sep;
+  const file = normalize(join(base, path.replace(/^\/models\//, "")));
+  const allowed = file.startsWith(base);
   let size;
   try {
     const stats = allowed && statSync(file);

@@ -303,7 +303,7 @@ window.player = { state, get renderer() { return renderer; } };
     setPlaying(state.playing);
     if ([...$("scale").options].some((option) => Number(option.value) === state.scale)) $("scale").value = state.scale;
     requestAnimationFrame(tick);
-    const url = params.get("model") || "../models/chris.npz";
+    const url = params.get("model") || "models/chris.npz";
     const buffer = await download(url);
     await load(buffer, url.split("/").pop().split("?")[0].replace(/\.npz$/i, ""));
   } catch (error) {
